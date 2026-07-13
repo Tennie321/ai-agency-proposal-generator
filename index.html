@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agency Proposal Generator — Close More Deals</title>
+    <meta name="description" content="Generate professional $2,497–$49,997 AI automation proposals in seconds. 5 templates, 8 industries, 15 pricing tiers. Zero dependencies Python CLI tool.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 40% at 50% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+            animation: gradientShift 12s ease-in-out infinite alternate;
+        }
+        @keyframes gradientShift {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(3deg); }
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #818cf8;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f0f0ff 0%, #818cf8 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 680px;
+            margin: 0 auto 36px;
+        }
+        .hero-cta {
+            display: inline-flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(99, 102, 241, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 32px rgba(99, 102, 241, 0.5);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.06);
+            color: #e0e0e0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; }
+        .stat-item .num {
+            font-size: 32px;
+            font-weight: 800;
+            color: #f0f0ff;
+        }
+        .stat-item .label {
+            font-size: 13px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #818cf8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #f0f0ff;
+        }
+        .section-sub {
+            color: #94a3b8;
+            max-width: 600px;
+            margin-bottom: 48px;
+            font-size: 16px;
+        }
+
+        /* Product Cards */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .template-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+        .template-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-4px);
+        }
+        .template-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f0f0ff;
+            margin-bottom: 8px;
+        }
+        .template-card .duration-w {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 8px;
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .template-card p {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+        .template-card .price-range {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f472b6;
+        }
+        .template-card .price-range span {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .pricing-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 36px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(99, 102, 241, 0.06);
+            transform: scale(1.02);
+        }
+        .pricing-card.featured .badge-popular {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 16px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pricing-card h3 { font-size: 20px; font-weight: 700; color: #f0f0ff; margin-bottom: 8px; }
+        .pricing-card .desc { font-size: 14px; color: #94a3b8; margin-bottom: 20px; }
+        .pricing-card .price { font-size: 42px; font-weight: 900; color: #f0f0ff; }
+        .pricing-card .price span { font-size: 18px; color: #64748b; font-weight: 500; }
+        .pricing-card ul { margin: 20px 0; list-style: none; }
+        .pricing-card ul li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        .pricing-card ul li::before { content: "✓ "; color: #6366f1; font-weight: 700; }
+        .pricing-card .btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .bundle-note {
+            text-align: center;
+            padding: 20px;
+            margin-top: 32px;
+            background: rgba(236, 72, 153, 0.08);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 12px;
+        }
+        .bundle-note strong { color: #f472b6; font-size: 18px; }
+
+        /* Industry Profiles */
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .industry-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .industry-item .emoji { font-size: 28px; margin-bottom: 8px; }
+        .industry-item h4 { font-size: 15px; color: #f0f0ff; margin-bottom: 4px; }
+        .industry-item p { font-size: 12px; color: #64748b; }
+
+        /* FAQ */
+        .faq-list { max-width: 720px; margin: 0 auto; }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 20px 0;
+        }
+        .faq-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f0f0ff;
+            margin-bottom: 8px;
+            cursor: default;
+        }
+        .faq-item p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        /* Email capture */
+        .email-section {
+            text-align: center;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px;
+            padding: 60px 32px;
+        }
+        .email-section h2 { font-size: 28px; font-weight: 800; color: #f0f0ff; margin-bottom: 12px; }
+        .email-section p { color: #94a3b8; margin-bottom: 28px; }
+        .email-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .email-form input {
+            flex: 1;
+            min-width: 240px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.04);
+            color: #e0e0e0;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .email-form input:focus { border-color: #6366f1; }
+        .email-form input::placeholder { color: #64748b; }
+        .email-form button {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .email-form button:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(99,102,241,0.4); }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #475569;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        footer a { color: #64748b; text-decoration: none; }
+        footer a:hover { color: #818cf8; }
+
+        @media (max-width: 640px) {
+            .hero { padding: 60px 0 40px; }
+            .hero-stats { gap: 24px; }
+            section { padding: 50px 0; }
+            .pricing-card.featured { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">⚡ AI-Powered Proposal Generation</div>
+            <h1>Close More Deals<br>with AI-Generated Proposals</h1>
+            <p>Generate professional $2,497&ndash;$49,997 Statements of Work in seconds. 5 proven templates, 8 industry profiles, 15 pricing tiers. Zero dependencies &mdash; runs on any machine.</p>
+            <div class="hero-cta">
+                <a href="#pricing" class="btn btn-primary">Get the Generator &mdash; $14</a>
+                <a href="#demo" class="btn btn-secondary">See Sample Proposal</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><div class="num">5</div><div class="label">Templates</div></div>
+                <div class="stat-item"><div class="num">8</div><div class="label">Industries</div></div>
+                <div class="stat-item"><div class="num">15</div><div class="label">Pricing Tiers</div></div>
+                <div class="stat-item"><div class="num">0</div><div class="label">Dependencies</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates -->
+    <section id="templates">
+        <div class="container">
+            <div class="section-label">Proven Frameworks</div>
+            <h2 class="section-title">5 Templates That Close</h2>
+            <p class="section-sub">Each template includes client pain points, phased delivery, competitive pricing tiers, and business case ROI projections.</p>
+            <div class="templates-grid">
+                <div class="template-card">
+                    <h3>AI Automation Pilot</h3>
+                    <div class="duration-w">4 Weeks</div>
+                    <p>Low-risk engagement for SMBs testing AI. Audit, automate one workflow, train staff, deliver ROI report.</p>
+                    <div class="price-range">$2,497 <span>– $9,997</span></div>
+                </div>
+                <div class="template-card">
+                    <h3>AI SaaS Stack</h3>
+                    <div class="duration-w">8 Weeks</div>
+                    <p>Full-stack AI deployment for SaaS platforms. Chatbots, onboarding sequences, analytics dashboards, API integrations.</p>
+                    <div class="price-range">$14,997 <span>– $49,997</span></div>
+                </div>
+                <div class="template-card">
+                    <h3>Content AI Agency</h3>
+                    <div class="duration-w">6 Weeks</div>
+                    <p>AI content production system for agencies. Brief generators, multi-channel automation, repurposing pipelines, SEO engines.</p>
+                    <div class="price-range">$7,997 <span>– $29,997</span></div>
+                </div>
+                <div class="template-card">
+                    <h3>Workflow Automation</h3>
+                    <div class="duration-w">6 Weeks</div>
+                    <p>Bespoke automation for operations-heavy businesses. Process discovery, custom scripts, monitoring, and error handling.</p>
+                    <div class="price-range">$5,997 <span>– $24,997</span></div>
+                </div>
+                <div class="template-card">
+                    <h3>AI Customer Support</h3>
+                    <div class="duration-w">5 Weeks</div>
+                    <p>70%+ faster response times. 24/7 chatbots, ticket routing, sentiment analysis, CSAT tracking dashboards.</p>
+                    <div class="price-range">$3,997 <span>– $19,997</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo / Sample output -->
+    <section id="demo">
+        <div class="container">
+            <div class="section-label">See It In Action</div>
+            <h2 class="section-title">Generate a Proposal in One Command</h2>
+            <p class="section-sub">No API keys, no signup, no cloud. Just Python and your terminal.</p>
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 24px; overflow-x: auto; max-width: 680px; margin: 0 auto;">
+                <pre style="color: #a5b4fc; font-size: 13px; line-height: 1.8; white-space: pre-wrap;">
+<span style="color: #64748b;"># Generate a $14,997 proposal for a marketing agency</span>
+$ python proposal_generator.py generate \
+    --client "Alex Chen" \
+    --company "BrightPath Digital" \
+    --template content-ai-agency \
+    --tier professional \
+    --industry marketing-agency
+
+<span style="color: #64748b;"># List all templates</span>
+$ python proposal_generator.py templates
+
+<span style="color: #64748b;"># Save to file</span>
+$ python proposal_generator.py generate \
+    --client "Client" --company "Co" \
+    --template ai-saas-stack --tier scale \
+    --save</pre>
+            </div>
+            <div style="text-align: center; margin-top: 16px;">
+                <p style="color: #94a3b8; font-size: 13px;">
+                    Output: full SOW with executive summary, phased approach, pricing comparison, business case, terms &amp; next steps.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Profiles -->
+    <section>
+        <div class="container">
+            <div class="section-label">Industry-Tailored</div>
+            <h2 class="section-title">Built for 8 Industries</h2>
+            <p class="section-sub">Each proposal adapts pain points, budget expectations, and recommended templates to the target industry.</p>
+            <div class="industry-grid">
+                <div class="industry-item"><div class="emoji">🛒</div><h4>E-Commerce</h4><p>$15k&ndash;$50k budget</p></div>
+                <div class="industry-item"><div class="emoji">☁️</div><h4>SaaS &amp; Tech</h4><p>$25k&ndash;$100k budget</p></div>
+                <div class="industry-item"><div class="emoji">🏥</div><h4>Healthcare</h4><p>$20k&ndash;$80k budget</p></div>
+                <div class="industry-item"><div class="emoji">🏠</div><h4>Real Estate</h4><p>$10k&ndash;$40k budget</p></div>
+                <div class="industry-item"><div class="emoji">⚖️</div><h4>Professional Services</h4><p>$15k&ndash;$60k budget</p></div>
+                <div class="industry-item"><div class="emoji">🎨</div><h4>Marketing Agencies</h4><p>$10k&ndash;$30k budget</p></div>
+                <div class="industry-item"><div class="emoji">📚</div><h4>Education</h4><p>$10k&ndash;$40k budget</p></div>
+                <div class="industry-item"><div class="emoji">💰</div><h4>Financial Services</h4><p>$30k&ndash;$120k budget</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-label">Simple Pricing</div>
+            <h2 class="section-title">Invest in Your Sales Process</h2>
+            <p class="section-sub">One-time purchase. No subscriptions. Lifetime updates.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Standalone</h3>
+                    <div class="desc">The AI Agency Proposal Generator — single product</div>
+                    <div class="price">$14 <span>/ one-time</span></div>
+                    <ul>
+                        <li>5 proposal templates</li>
+                        <li>8 industry profiles</li>
+                        <li>15 pricing tiers</li>
+                        <li>Zero dependencies</li>
+                        <li>Lifetime updates</li>
+                    </ul>
+                    <a href="https://github.com/Tennie321/ai-agency-proposal-generator" class="btn btn-primary">Get It Now — $14</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge-popular">Best Value</div>
+                    <h3>AI Revenue Toolkit Bundle</h3>
+                    <div class="desc">Everything you need to sell and deliver AI automation</div>
+                    <div class="price">$37 <span>/ one-time</span></div>
+                    <ul>
+                        <li><strong>All products included</strong></li>
+                        <li>Proposal Generator ($14)</li>
+                        <li>ROI Calculator ($14)</li>
+                        <li>Exit Valuation Tool ($17)</li>
+                        <li>Client QBR Generator ($14)</li>
+                        <li>Content Calendar Generator ($14)</li>
+                        <li>Freelance-to-Agency Calculator ($12)</li>
+                        <li>10+ more tools &amp; prompt packs</li>
+                        <li><strong>36% off individual pricing ($58 value)</strong></li>
+                    </ul>
+                    <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="btn btn-primary">Buy Bundle — $37</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Agency License</h3>
+                    <div class="desc">White-label and resell to your clients</div>
+                    <div class="price">$97 <span>/ one-time</span></div>
+                    <ul>
+                        <li>All bundle products</li>
+                        <li>White-label branding</li>
+                        <li>Resell to unlimited clients</li>
+                        <li>Custom proposal templates</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="https://github.com/Tennie321/ai-agency-proposal-generator" class="btn btn-secondary">Get Agency License — $97</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-title">Common Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h4>Do I need any API keys or subscriptions?</h4>
+                    <p>No. The tool runs 100% locally with zero external dependencies. No API keys, no cloud, no subscriptions.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I customize the templates?</h4>
+                    <p>Absolutely. The templates are plain Python dictionaries. Edit them directly, add new industries, or create entirely new proposal types.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do I get the bundle?</h4>
+                    <p>Purchase the AI Revenue Toolkit Bundle for $37 and get the Proposal Generator plus 10+ other tools, prompt packs, and guides.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I resell this to my clients?</h4>
+                    <p>The Agency License ($97) allows full white-label resale. You can rebrand the tool as your own and charge clients for proposals generated with it.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do I generate a proposal?</h4>
+                    <p>Run one command in your terminal: <code style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;font-size:13px;">python proposal_generator.py generate --client "Name" --company "Co" --template ai-saas-stack --tier scale</code></p>
+                </div>
+                <div class="faq-item">
+                    <h4>What's included in the sample proposal?</h4>
+                    <p>A complete 6-section SOW: executive summary, scope & deliverables, phased approach, pricing with tier comparison, business case with ROI projections, and terms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Capture -->
+    <section>
+        <div class="container">
+            <div class="email-section">
+                <h2>Get Free Proposal Templates</h2>
+                <p>Subscribe for 3 free AI automation proposal templates plus monthly product updates.</p>
+                <form class="email-form" action="https://api.buttondown.email/v1/forms" method="POST" target="_blank">
+                    <input type="email" name="email" placeholder="you@agency.com" required>
+                    <button type="submit">Get Free Templates</button>
+                </form>
+                <p style="margin-top: 16px; font-size: 12px; color: #475569;">No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Air Revenue Toolkit. Built by <a href="https://github.com/Tennie321">Tennie321</a>.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
